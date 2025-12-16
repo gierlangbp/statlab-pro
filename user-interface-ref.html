@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Upload &amp; Configuration</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922", // Matches provided component dark bg
+                        "surface-dark": "#283039", // Matches provided component surface
+                        "surface-dark-hover": "#3b4754",
+                        "text-secondary": "#9dabb9",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen flex overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-background-dark border-r border-surface-dark hidden lg:flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-white">StatAnalysis Pro</h1>
+</div>
+<nav class="flex-1 px-4 py-4 gap-2 flex flex-col">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-sm font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-dark text-white" href="#">
+<span class="material-symbols-outlined fill-1">database</span>
+<span class="text-sm font-medium">Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="text-sm font-medium">Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-surface-dark">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="User profile avatar gradient" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHGn0iTLUkopNsgB1uTNQU5fTiF6mKWEiSq7LMWeCFqZjKz9IS8RIGvVCt6JIaIJ6T-EOvscO2Rg4ZzvlOq5frvtO0gnoqZg1ArTO2tPYRzoqOLIr28wgAv6jj3guQ6BYAwVVHlX56MZHyvsRZr55H1lT3M7ganCUEfrxeDv8FG2XO77-1L6pgAK-rqmMRq-nLP48J2jUaxPzWYsMM0_6mt5uoyi3n2qrfHWyh2pCVJvp10hRaw6a7eq9A6aHrnIHEtN3rNtzpP5pI')"></div>
+<div>
+<p class="text-sm font-bold text-white">Alex Morgan</p>
+<p class="text-xs text-text-secondary">Lead Consultant</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col h-full relative overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 border-b border-surface-dark bg-background-dark flex items-center justify-between px-6 shrink-0 z-10">
+<!-- Mobile Menu Trigger (Visible only on small screens) -->
+<button class="lg:hidden text-white mr-4">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm">
+<a class="text-text-secondary font-medium hover:text-white" href="#">Project Alpha</a>
+<span class="text-text-secondary">/</span>
+<span class="text-white font-medium">Import Dataset</span>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-secondary text-lg">search</span>
+<input class="bg-surface-dark border-none rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-text-secondary focus:ring-1 focus:ring-primary w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="relative p-2 rounded-lg hover:bg-surface-dark text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-background-dark"></span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-dark text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Body -->
+<main class="flex-1 overflow-y-auto p-6 lg:p-10">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Heading -->
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-white mb-2">Import Dataset</h2>
+<p class="text-text-secondary">Configure your raw data before starting the statistical analysis.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg border border-surface-dark bg-transparent text-white font-bold text-sm hover:bg-surface-dark transition-colors">
+                            Previous Imports
+                        </button>
+</div>
+</div>
+<!-- Step 1: Upload Hero -->
+<section>
+<div class="rounded-xl border-2 border-dashed border-surface-dark-hover bg-background-dark/50 hover:bg-surface-dark/30 transition-all cursor-pointer group relative overflow-hidden">
+<input class="absolute inset-0 opacity-0 z-10 cursor-pointer" type="file"/>
+<div class="flex flex-col items-center justify-center py-16 px-6 text-center">
+<div class="size-16 rounded-full bg-surface-dark flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Upload CSV Data</h3>
+<p class="text-text-secondary max-w-md mb-6">Drag &amp; drop your file here, or browse your computer. <br/> Supported formats: .CSV, .TSV (Max 500MB)</p>
+<span class="px-6 py-2.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-lg text-sm transition-colors shadow-lg shadow-primary/20">
+                                Browse Files
+                            </span>
+</div>
+</div>
+<!-- Success/File Loaded State (Simulated visible for design) -->
+<div class="mt-4 flex items-center justify-between bg-surface-dark p-4 rounded-lg border border-surface-dark-hover">
+<div class="flex items-center gap-3">
+<div class="bg-green-500/20 p-2 rounded text-green-500">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">sales_q3_2023.csv</p>
+<p class="text-text-secondary text-xs">12.4 MB • Uploaded just now</p>
+</div>
+</div>
+<button class="text-text-secondary hover:text-red-400 p-2">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</section>
+<!-- Step 2: Configuration & Preview Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left: Configuration Panel -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-dark rounded-xl p-5 border border-surface-dark-hover">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="text-lg font-bold text-white">Parsing Settings</h3>
+</div>
+<div class="space-y-6">
+<!-- Switch 1 -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Header Row</span>
+<span class="text-xs text-text-secondary">First row contains labels</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-dark-hover peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Switch 2 -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Infer Types</span>
+<span class="text-xs text-text-secondary">Auto-detect numbers/dates</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-dark-hover peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="h-px bg-surface-dark-hover w-full my-2"></div>
+<!-- Dropdown: Delimiter -->
+<div class="space-y-2">
+<label class="text-sm font-medium text-text-secondary">Delimiter</label>
+<div class="relative">
+<select class="w-full bg-background-dark border border-surface-dark-hover text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 appearance-none">
+<option selected="">Auto-detect</option>
+<option value="comma">Comma (,)</option>
+<option value="semicolon">Semicolon (;)</option>
+<option value="tab">Tab (\t)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Dropdown: Encoding -->
+<div class="space-y-2">
+<label class="text-sm font-medium text-text-secondary">File Encoding</label>
+<div class="relative">
+<select class="w-full bg-background-dark border border-surface-dark-hover text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 appearance-none">
+<option selected="">UTF-8</option>
+<option value="ascii">ASCII</option>
+<option value="latin1">ISO-8859-1 (Latin-1)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">info</span>
+<p class="text-sm text-blue-200">
+                                We detected <strong class="text-white">1,240 rows</strong> and <strong class="text-white">5 columns</strong>. Please verify the column types below.
+                            </p>
+</div>
+</div>
+<!-- Right: Data Preview Table -->
+<div class="lg:col-span-8 flex flex-col h-full min-h-[500px]">
+<div class="bg-surface-dark rounded-xl border border-surface-dark-hover flex flex-col h-full overflow-hidden">
+<div class="p-4 border-b border-surface-dark-hover flex justify-between items-center bg-surface-dark">
+<h3 class="text-lg font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">table_view</span>
+                                    Data Preview
+                                </h3>
+<div class="text-xs font-mono text-text-secondary bg-background-dark px-2 py-1 rounded">Showing first 5 rows</div>
+</div>
+<!-- Table Container with horizontal scroll -->
+<div class="overflow-x-auto flex-1 bg-background-dark">
+<table class="w-full text-sm text-left text-text-secondary">
+<thead class="text-xs uppercase bg-surface-dark text-text-secondary">
+<tr>
+<th class="px-6 py-4 min-w-[140px] border-b border-surface-dark-hover" scope="col">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-white tracking-wider">Transaction_ID</span>
+<!-- Type Chip -->
+<button class="flex items-center gap-1.5 bg-primary/20 hover:bg-primary/30 text-primary px-2 py-1 rounded-md w-fit transition-colors group">
+<span class="material-symbols-outlined text-[16px]">tag</span>
+<span class="font-semibold text-[10px]">NUMBER</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">expand_more</span>
+</button>
+</div>
+</th>
+<th class="px-6 py-4 min-w-[140px] border-b border-surface-dark-hover" scope="col">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-white tracking-wider">Date</span>
+<button class="flex items-center gap-1.5 bg-purple-500/20 hover:bg-purple-500/30 text-purple-400 px-2 py-1 rounded-md w-fit transition-colors group">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="font-semibold text-[10px]">DATE</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">expand_more</span>
+</button>
+</div>
+</th>
+<th class="px-6 py-4 min-w-[160px] border-b border-surface-dark-hover" scope="col">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-white tracking-wider">Product_Name</span>
+<button class="flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 px-2 py-1 rounded-md w-fit transition-colors group">
+<span class="material-symbols-outlined text-[16px]">abc</span>
+<span class="font-semibold text-[10px]">STRING</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">expand_more</span>
+</button>
+</div>
+</th>
+<th class="px-6 py-4 min-w-[140px] border-b border-surface-dark-hover" scope="col">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-white tracking-wider">Region</span>
+<button class="flex items-center gap-1.5 bg-orange-500/20 hover:bg-orange-500/30 text-orange-400 px-2 py-1 rounded-md w-fit transition-colors group">
+<span class="material-symbols-outlined text-[16px]">category</span>
+<span class="font-semibold text-[10px]">CATEGORY</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">expand_more</span>
+</button>
+</div>
+</th>
+<th class="px-6 py-4 min-w-[140px] border-b border-surface-dark-hover" scope="col">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-white tracking-wider">Amount</span>
+<button class="flex items-center gap-1.5 bg-primary/20 hover:bg-primary/30 text-primary px-2 py-1 rounded-md w-fit transition-colors group">
+<span class="material-symbols-outlined text-[16px]">attach_money</span>
+<span class="font-semibold text-[10px]">CURRENCY</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100 transition-opacity">expand_more</span>
+</button>
+</div>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-dark-hover">
+<tr class="bg-background-dark hover:bg-surface-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-white">1001</td>
+<td class="px-6 py-4">2023-10-01</td>
+<td class="px-6 py-4">Enterprise License</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded-full bg-surface-dark text-xs border border-surface-dark-hover">North America</span></td>
+<td class="px-6 py-4 font-mono text-white">$12,500.00</td>
+</tr>
+<tr class="bg-background-dark hover:bg-surface-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-white">1002</td>
+<td class="px-6 py-4">2023-10-02</td>
+<td class="px-6 py-4">Basic Support</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded-full bg-surface-dark text-xs border border-surface-dark-hover">Europe</span></td>
+<td class="px-6 py-4 font-mono text-white">$2,400.00</td>
+</tr>
+<tr class="bg-background-dark hover:bg-surface-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-white">1003</td>
+<td class="px-6 py-4">2023-10-02</td>
+<td class="px-6 py-4">Pro License</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded-full bg-surface-dark text-xs border border-surface-dark-hover">Asia Pacific</span></td>
+<td class="px-6 py-4 font-mono text-white">$8,900.00</td>
+</tr>
+<tr class="bg-background-dark hover:bg-surface-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-white">1004</td>
+<td class="px-6 py-4">2023-10-03</td>
+<td class="px-6 py-4">Consulting Hours</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded-full bg-surface-dark text-xs border border-surface-dark-hover">North America</span></td>
+<td class="px-6 py-4 font-mono text-white">$1,500.00</td>
+</tr>
+<tr class="bg-background-dark hover:bg-surface-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-white">1005</td>
+<td class="px-6 py-4">2023-10-04</td>
+<td class="px-6 py-4">Enterprise License</td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded-full bg-surface-dark text-xs border border-surface-dark-hover">Europe</span></td>
+<td class="px-6 py-4 font-mono text-white">$12,500.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action Bar -->
+<div class="sticky bottom-0 bg-background-dark/90 backdrop-blur border-t border-surface-dark -mx-6 -mb-6 px-6 py-4 lg:-mx-10 lg:-mb-10 lg:px-10 flex justify-between items-center z-10">
+<button class="px-6 py-2.5 rounded-lg text-text-secondary font-bold hover:text-white hover:bg-surface-dark transition-colors">
+                        Cancel
+                    </button>
+<div class="flex items-center gap-4">
+<span class="text-sm text-text-secondary hidden sm:inline-block">Ready to process 1,240 rows</span>
+<button class="px-6 py-2.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
+<span>Start Analysis</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
